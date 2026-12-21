@@ -50,10 +50,11 @@ El repositorio se organiza en dos líneas principales de análisis: alquileres y
 
 | Directorio | Contenido |
 |---|---|
-| `data/` | Datasets originales y archivos procesados de alquiler. |
+| `Data/` | Datasets originales y archivos procesados de alquiler. |
 | `alquiler/` | EDA, limpieza, ingeniería de características, selección de modelos y mejora del modelo de alquiler. |
 | `Ventas/Fase1_PropUsadas/` | Primera fase de ventas: EDA, transformación, OLS y selección de características. |
 | `Ventas/Fase2_PropUsadas/` | Segunda fase de ventas: segmentación geográfica, modelos OLS y selección de variables por segmento. |
+| [Ventas/Fase3_PropUsadas/](Ventas/Fase3_PropUsadas/README.md) | Segmentación espacial y físico-espacial de viviendas usadas. Incluye el inventario de notebooks, datos y resultados. |
 | `Data/Propiedades_Usadas/` | Material y datos transformados complementarios de ventas usadas. |
 | `Presentacion/` | Presentaciones del trabajo. |
 | `requirements.txt` | Dependencias del entorno Python. |
@@ -252,6 +253,16 @@ El procesamiento contempla métricas en rublos luego de aplicar la transformaci�
 
 Los modelos ajustados y transformadores se conservan como artefactos serializados dentro de `Ventas/Fase2_PropUsadas/data/`.
 
+## 5.3. Fase 3 — Segmentación espacial y físico-espacial
+
+La investigación de clustering se centra en la ubicación de cada vivienda. Se utilizan latitud y longitud en radianes con distancia de Haversine o coordenadas cartesianas locales con distancias euclídea y Manhattan. Los modelos físico-espaciales también incorporan superficie, planta, antigüedad, habitaciones y características del edificio.
+
+Los experimentos exclusivamente físicos no ofrecieron resultados suficientemente satisfactorios para continuar esa línea. En la comparación de K-Means con K = 3, la Silhouette de Validation en el espacio común pasó de 0,074 con atributos físicos a 0,164 con la ubicación. Los controles físicos integrados en los estudios mixtos se mantienen para medir el aporte de las coordenadas.
+
+La [guía de la fase 3](Ventas/Fase3_PropUsadas/README.md) reúne nueve estudios en seis notebooks, entre ellos la [segmentación espacial global](Ventas/Fase3_PropUsadas/3_Clustering_Segmentacion_Espacial.ipynb), y distingue la referencia urbana de la regionalización de la [periferia en 18 grupos](Ventas/Fase3_PropUsadas/Metricas_Clusters_Perifericos.md).
+
+Los estudios del mercado completo permanecen en la raíz de la fase. [Urbano](Ventas/Fase3_PropUsadas/Urbano/) y [Periferia](Ventas/Fase3_PropUsadas/Periferia/) comparten las [asignaciones de DBSCAN Haversine](Ventas/Fase3_PropUsadas/resultados/espacial_dbscan/) de Train y Validation.
+
 ---
 
 ## 6. Evaluación estadística y comparación de modelos
@@ -268,6 +279,8 @@ El proyecto utiliza diferentes métricas y criterios para estudiar el desempeño
 | VIF / GVIF | Diagnóstico de multicolinealidad. |
 | Análisis residual | Evaluación de patrones, dispersión, normalidad y observaciones influyentes. |
 | Validación temporal | Evaluación de modelos respetando el orden cronológico. |
+| WCSS/TSS, Silhouette, Dunn, Calinski-Harabasz y Davies-Bouldin | Cohesión y separación de los grupos dentro de la geometría de evaluación. |
+| ARI por remuestreo, cobertura y ruido | Estabilidad de las asignaciones y proporción del mercado representada. |
 
 Se busca equilibrar **capacidad predictiva, interpretabilidad, estabilidad y cantidad de características**.
 
@@ -285,6 +298,8 @@ La primera fase de ventas incorpora scripts reutilizables, pruebas automatizadas
 
 La segunda fase incorpora registro de modelos segmentados, transformadores, resultados de selección y diagnósticos de evaluación.
 
+La fase 3 conserva las salidas de los notebooks y los archivos locales de `Ventas/Fase3_PropUsadas/resultados/`. Su lectura y la verificación de los datos no requieren conexión a MLflow.
+
 ## 8. Estado del proyecto
 
 | Línea de trabajo | Desarrollo documentado |
@@ -292,6 +307,7 @@ La segunda fase incorpora registro de modelos segmentados, transformadores, resu
 | Alquileres | EDA, limpieza, ingeniería de características, comparación de modelos y mejora final. |
 | Ventas — Fase 1 | EDA, preparación, OLS, selección por grupos y validación temporal. |
 | Ventas — Fase 2 | Segmentación geográfica, OLS por segmento, BSS y diagnósticos. |
+| Ventas — Fase 3 | Clustering espacial, núcleo urbano, periferia y comparación físico-espacial. |
 | Propiedades nuevas | Dataset y presentación conservados; fuera del desarrollo principal activo. |
 | Experimentos | Integración con MLflow/DagsHub, pruebas y artefactos reproducibles. |
 

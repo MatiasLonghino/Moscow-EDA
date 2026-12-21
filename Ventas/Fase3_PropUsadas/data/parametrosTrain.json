@@ -187,7 +187,7 @@
     "distance_to_nearest_metro_km",
     "nearest_metro_station",
     "nearest_metro_access_type",
-    "rooms_category",
+    "rooms",
     "building_age",
     "nearest_metro_to_center_km",
     "district_Aeroport",
@@ -358,7 +358,7 @@
     "distance_to_nearest_metro_km": "float64",
     "nearest_metro_station": "str",
     "nearest_metro_access_type": "str",
-    "rooms_category": "category",
+    "rooms": "int64",
     "building_age": "Int64",
     "nearest_metro_to_center_km": "float64",
     "district_Aeroport": "uint8",
@@ -516,10 +516,5 @@
     "seller_type_agency": "uint8",
     "seller_type_owner": "uint8",
     "price_rub_sqr_detrended_boxcox": "float64"
-  },
-  "orden_rooms": [
-    "monoambiente",
-    "biambiente",
-    "familiar"
-  ]
+  }
 }

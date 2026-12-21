@@ -12,5 +12,6 @@ kagglehub
 jinja2
 joblib
 threadpoolctl
-python-dotenv
+ipykernel
+hdbscan==0.8.44
 mlflow-skinny
